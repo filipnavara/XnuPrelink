@@ -1269,6 +1269,18 @@
       "native_symbol": "_gPESerialBaud",
       "addend": 0,
       "evidence": "32-bit global holding -1 in the original image. IOSerialFamily reads it when it sets a new tty up, takes 9600 when it is -1 and stores the result in t_ispeed and t_ospeed. Source pexpert/gen/pe_gen.c int32_t gPESerialBaud = -1, exported in config/Unsupported.exports; the kernel itself has no reader in the original image. Ported from the iPad17,3 24A446 kernelcache 0xfffffe000b89fe14 through references at equal offsets of identically shaped functions."
+    },
+    {
+      "original": "0xfffffff007e57b38",
+      "native_symbol": "__ZN15IORegistryEntry9metaClassE",
+      "addend": 0,
+      "evidence": "Constant slot whose only pointer is IORegistryEntry::gMetaClass at 0xfffffff00b792428 (chained fixup in the original kernelcache); kexts load it through their GOT (Sandbox, APFS, IOSurface, IOGPUFamily and IOAVFamily). This is the OSDefineMetaClass metaClass pointer, not the metaclass object. The data-reference vote leaves it unpaired against the 16K-page native kernel, so it is pinned here."
+    },
+    {
+      "original": "0xfffffff007e5a738",
+      "native_symbol": "__ZN8OSAction9metaClassE",
+      "addend": 0,
+      "evidence": "Constant slot whose only pointer is OSAction::gMetaClass at 0xfffffff00b7920f0 (chained fixup in the original kernelcache); IOHIDFamily loads it through its GOT. This is the OSDefineMetaClass metaClass pointer, not the metaclass object. The data-reference vote leaves it unpaired against the 16K-page native kernel, so it is pinned here."
     }
   ],
   "sites": [
